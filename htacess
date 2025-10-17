@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# REDIRECIONAMENTO FORÇADO para HTTPS
+RewriteCond %{ENV:HTTPS} !on [NC]
+RewriteRule ^(.*)$ https://safelink.rf.gd/$1 [R=301,L,NE]
+
+# Header de segurança HSTS
+Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+
+# Headers de segurança adicionais
+Header always set X-Content-Type-Options nosniff
+Header always set X-Frame-Options SAMEORIGIN
+Header always set X-XSS-Protection "1; mode=block"
